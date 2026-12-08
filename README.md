@@ -62,14 +62,14 @@ int main() {
 
 
 
-## Output:
+# Output:
 
 
 
 <img width="837" height="236" alt="image" src="https://github.com/user-attachments/assets/5a6de299-3e91-46f9-9805-3be759c37ddb" />
 
 
-## Result:
+# Result:
 
 
  The program is executed successfully.
