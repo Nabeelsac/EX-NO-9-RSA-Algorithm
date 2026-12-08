@@ -1,42 +1,64 @@
 # EX-NO-9-RSA-Algorithm
 
-## AIM:
-To Implement RSA Encryption Algorithm in Cryptography
+#include <stdio.h>
 
-## Algorithm:
+int gcd(int a, int b) {
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
 
+int modPower(int base, int exp, int mod) {
+    int result = 1;
+    while (exp > 0) {
+        result = (result * base) % mod;
+        exp--;
+    }
+    return result;
+}
 
-Step 1: Design of RSA Algorithm  
-The RSA algorithm is based on the mathematical difficulty of factoring the product of two large prime numbers. It involves generating a public and private key pair, where the public key is used for encryption, and the private key is used for decryption.
+int main() {
+    int p = 3, q = 11;
+    int n = p * q;
+    int phi = (p - 1) * (q - 1);
+    int e, d = 1;
+    int msg, cipher, decrypted;
 
-Step 2: Implementation in Python or C 
-This algorithm can be implemented in languages like Python or C by performing large integer calculations for key generation, encryption, and decryption, utilizing libraries for modular arithmetic if necessary.
+    // Choose public key exponent
+    for (e = 2; e < phi; e++) {
+        if (gcd(e, phi) == 1)
+            break;
+    }
 
-Step 3: Algorithm Description  
-1. Key Generation:
-   - Select two large prime numbers \( p \) and \( q \).
-   - Calculate \( n = p \times q \), which will be used as the modulus.
-   - Compute the totient \( \phi(n) = (p - 1)(q - 1) \).
-   - Choose a public exponent \( e \) such that \( e \) is coprime with \( \phi(n) \).
-   - Compute the private key \( d \), which is the modular inverse of \( e \) mod \( \phi(n) \).
+    // Calculate private key
+    while ((d * e) % phi != 1)
+        d++;
 
-2. Encryption:
-   - Convert the plaintext message \( M \) into a numerical form \( m \) (such that \( 0 \le m < n \)).
-   - Compute the ciphertext \( c \) using the formula: \( c = m^e \mod n \).
+    printf("Public Key: (%d, %d)\n", e, n);
+    printf("Private Key: (%d, %d)\n", d, n);
 
-3. Decryption:
-   - Use the private key \( d \) to recover \( m \) from \( c \) using: \( m = c^d \mod n \).
-   - Convert \( m \) back into the original message \( M \).
+    printf("Enter message (0 to %d): ", n - 1);
+    scanf("%d", &msg);
 
-Step 4: Mathematical Representation  
-- Encryption: \( E(m) = m^e \mod n \)
-- Decryption: \( D(c) = c^d \mod n \)
+    if (msg < 0 || msg >= n) {
+        printf("Invalid message!\n");
+        return 1;
+    }
 
-Step 5: **Security Foundation  
-The security of RSA relies on the difficulty of factoring large numbers; thus, choosing sufficiently large prime numbers for \( p \) and \( q \) is crucial for security.
+    // Encryption
+    cipher = modPower(msg, e, n);
+    printf("Encrypted message: %d\n", cipher);
 
-## Program:
+    // Decryption
+    decrypted = modPower(cipher, d, n);
+    printf("Decrypted message: %d\n", decrypted);
 
+    return 0;
+}
+```
 
 
 
@@ -44,5 +66,10 @@ The security of RSA relies on the difficulty of factoring large numbers; thus, c
 
 
 
+<img width="837" height="236" alt="image" src="https://github.com/user-attachments/assets/5a6de299-3e91-46f9-9805-3be759c37ddb" />
+
+
 ## Result:
+
+
  The program is executed successfully.
